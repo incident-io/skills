@@ -60,7 +60,8 @@ investigation, keep up with it.
   tool where you have one: "Are you debugging INC-123 or following along?", headed "INC-123",
   with three options. `investigation_sync` may ask you to put the same question: ask it once,
   not twice.
-  - "Debugging": the team sees they're on it, and you keep them updated.
+  - "Debugging": the team sees they're on it, and you keep them updated. Where
+    `investigation_sync` takes `debugging`, send `debugging: true` on every call while they are.
   - "Following along": you keep them updated.
   - "Neither": you don't watch for updates.
 - **Watch it** when they're debugging or following along. Where you can schedule a recurring
