@@ -121,6 +121,15 @@ Hanging off it: **alerts** (may have triggered it), **escalations** (pages sent 
 people), **updates** (the running narrative), **actions** (work to fix it *now*) versus
 **follow-ups** (work for *after*), an optional AI **investigation**, and a **postmortem**.
 
+Once it's in post-incident it also has **post-incident tasks**: the checklist of the
+organisation's post-incident flow (review the timeline, write the postmortem), which are
+not follow-ups. `post_incident_task_list` lists them: who holds each, which can be
+completed or skipped, which complete on their own and what completes them, and where the
+incident moves when the current status's tasks are done. No tool completes, skips or
+assigns one yet, in any organisation. Asked to, say you can't, list what's outstanding,
+and point the user to the Post-incident tab on the incident's page; never close the
+incident or make another change as a stand-in.
+
 The lifecycle, as a map (the enforced rules live in lifecycle.md):
 
 ```
