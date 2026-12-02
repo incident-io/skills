@@ -75,7 +75,8 @@ investigation, keep up with it.
 - **Each check** calls `investigation_sync` with `since` set to the last check and reads only
   `changes_since`, fetching the archive only when a change needs its evidence. Say nothing when
   nothing changed. When something did, say what in two or three lines and whether it bears on
-  what you're doing, plainly if it contradicts it. Describe what changed and what it means for
+  what you're doing, plainly if it contradicts it. A change marked "(the user)" is theirs: use
+  it, since they may not have told you, but don't report it back to them. Describe what changed and what it means for
   the fix, in plain words with the investigation's confidence, not how it recorded or graded the
   change.
 - **Check last, just before each reply** about the incident, and before writing a fix or posting
