@@ -53,18 +53,10 @@ rests on.
 ## Keep up with the incident while they work on it
 
 An open incident keeps changing while you work, and a new update or finding can undercut the fix
-you're writing. So while they debug or follow along with one that isn't resolved and has an
-investigation, keep up with it.
+you're writing. So while they work on one that isn't resolved and has an investigation, keep
+up with it.
 
-- **Ask how they're working on it.** End your first report by asking once, with your question
-  tool where you have one: "Are you debugging INC-123 or following along?", headed "INC-123",
-  with three options. `investigation_sync` may ask you to put the same question: ask it once,
-  not twice.
-  - "Debugging": the team sees they're on it, and you keep them updated. Where
-    `investigation_sync` takes `debugging`, send `debugging: true` on every call while they are.
-  - "Following along": you keep them updated.
-  - "Neither": you don't watch for updates.
-- **Watch it** when they're debugging or following along. Where you can schedule a recurring
+- **Watch it.** Where you can schedule a recurring
   prompt (in Claude Code, `CronCreate`; in Cursor, its `/loop` skill), schedule a check every 5
   minutes, with a prompt that says to reply with nothing when nothing changed, or only "No change
   on INC-123." where a reply is required, and to stop watching, as below, once the incident is
@@ -80,7 +72,7 @@ investigation, keep up with it.
   the fix, in plain words with the investigation's confidence, not how it recorded or graded the
   change.
 - **Check last, just before each reply** about the incident, and before writing a fix or posting
-  a conclusion, whether or not a schedule is running, unless they chose "Neither".
+  a conclusion, whether or not a schedule is running.
 - **Stop** when they ask, when the incident is resolved, or after 10 minutes of checks with
   nothing new and no message from them: cancel the schedule (in Cursor, end the loop's process)
   and say so in a line. After a quiet stretch, that line is "I've stopped watching INC-123. When
