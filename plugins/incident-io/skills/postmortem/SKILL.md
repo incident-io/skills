@@ -154,13 +154,13 @@ person or record, blocks that fill themselves in from the incident, marks with n
 markdown equivalent. These read and write as self-closing HTML tags.
 
 ```
-Reported by <user id="01JOHANNA" value="Johanna Larsson" /> at <timestamp .../>.
+Reported by <user name="Johanna Larsson" user_id="01JOHANNA" /> at <timestamp .../>.
 
 <followups />
 ```
 
 - **Leave tags alone unless you mean to remove what they point at.** Replacing
-  `<user id="01JOHANNA" value="Johanna Larsson" />` with the words "Johanna Larsson"
+  `<user name="Johanna Larsson" user_id="01JOHANNA" />` with the words "Johanna Larsson"
   turns a live reference into dead text. The document stops knowing who that is.
 - **To add one, copy a tag already in the document and change its attributes.** That is
   the safest route by far, because the ID is the part you cannot invent.
