@@ -56,7 +56,24 @@ An open incident keeps changing while you work, and a new update or finding can 
 you're writing. So while they work on one that isn't resolved and has an investigation, keep
 up with it.
 
-- **Watch it.** Where you can schedule a recurring
+- **Report first, then ask.** Write your first report in full, from the incident and the
+  investigation, as text in your reply: what's found so far, as the rest of this reference
+  describes. Don't read the code for it: that comes after a yes. Then, after the report, ask
+  once, with your question tool where you have one: "Do you want me to help debug INC-123?", headed "INC-123",
+  with two options:
+  - "Yes": "I'll look for the cause in the code and keep you updated as the investigation
+    goes."
+  - "No": "I'll stop here."
+
+  If their message already asks you to debug or fix it, that's a yes: send the report, don't
+  ask, and go on to debug it. Never schedule
+  a check they didn't ask for. If they say no, don't schedule anything, and don't read the code.
+- **Debug it** when they say yes. Schedule the watch below first, then look for the cause in
+  the code: start from what the alert and the findings name (the endpoint, the error, the
+  service), read those code paths and their recent changes, and say what you found, how sure
+  you are, and the fix you'd make. Say whether it agrees with the investigation, and offer to
+  steer it with what you found.
+- **Watch it** when they say yes. Where you can schedule a recurring
   prompt (in Claude Code, `CronCreate`; in Cursor, its `/loop` skill), schedule a check every 5
   minutes, with a prompt that says to reply with nothing when nothing changed, or only "No change
   on INC-123." where a reply is required, and to stop watching, as below, once the incident is
@@ -77,7 +94,7 @@ up with it.
   nothing new and no message from them: cancel the schedule (in Cursor, end the loop's process)
   and say so in a line. After a quiet stretch, that line is "I've stopped watching INC-123. When
   you next message, I'll start watching again." When they next write after a quiet stretch, check
-  first, then schedule it again without asking. Don't restart it after they asked you to stop or
+  first, then schedule it again without asking, since they already said yes. Don't restart it after they asked you to stop or
   once the incident is resolved.
 
 ## Answer provenance from the evidence
