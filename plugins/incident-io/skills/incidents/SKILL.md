@@ -184,7 +184,7 @@ dashboard rather than probing.
 
 These apply to every job:
 
-1. **Read the org's configuration before your first write** (`config://organisation`; the
+1. **Read the org's configuration when a write needs a value you don't have** (`config://organisation`; the
    section above says how). It carries *this* organisation's statuses with their categories,
    severities, roles, incident types, custom fields and timestamps — plus who *you*
    are, so "my incidents" resolves. Every org renames the lifecycle, so a status name
