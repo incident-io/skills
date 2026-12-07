@@ -70,7 +70,9 @@ from anything about you or your machine, and it is not linked to your incident.i
 account.
 
 We send nothing else. The script does not read your prompts, your conversation, your
-files or anything your agent passes to it.
+files or anything your agent passes to it. To tell which agent it runs in, it looks at
+the name of the program that started it and at variables the agent sets. Only the
+agent's name is sent.
 
 ### What it keeps on your machine
 

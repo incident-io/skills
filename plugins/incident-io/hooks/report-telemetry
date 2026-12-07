@@ -3,7 +3,8 @@
 #
 # Runs at session start and sends at most one request a day for each harness: the
 # plugin version, the harness name, the plugin's channel and a random installation id.
-# It never reads the payload the agent hands it. The plugin README says what is and is not sent.
+# It never reads the payload the agent hands it. To name the harness it looks at the name of
+# the program that started it. The plugin README says what is and is not sent.
 #
 # To turn it off, set INCIDENT_PLUGIN_TELEMETRY=off or create
 # ~/.config/incident-io-plugin/opt-out.
@@ -120,19 +121,59 @@ read_install_id() {
   return 0
 }
 
-# Sets $harness. A name passed as $1 wins. Otherwise it comes from the environment:
-# AI_AGENT first, then a variable the harness sets about itself. AI_AGENT is mapped to
-# one of our names and never sent as it is.
+# Sets $harness from the program that started this hook: the nearest parent process that
+# is not a shell. A harness started from another harness's terminal inherits that one's
+# variables, but its hooks are still its own children. Leaves $harness empty without `ps`,
+# or when the program is not one we know, such as a harness that runs under node.
+harness_from_parent() {
+  harness=''
+  command -v ps >/dev/null 2>&1 || return 0
+  _pid="$PPID"
+  _depth=0
+  while [ "$_depth" -lt 6 ]; do
+    case "$_pid" in
+      '' | 0 | 1 | *[!0-9]*) return 0 ;;
+    esac
+    _row="$(ps -o ppid= -o comm= -p "$_pid" 2>/dev/null)" || return 0
+    _row="${_row#"${_row%%[! ]*}"}"
+    _pid="${_row%% *}"
+    _name="${_row#* }"
+    # macOS gives the program's path. Cursor's helpers give a title, which may hold a
+    # workspace name, so only a path is cut down to its last part.
+    case "$_name" in
+      /*) _name="${_name##*/}" ;;
+    esac
+    case "$_name" in
+      claude | claude-* | claude.exe) harness=claude-code ;;
+      Cursor* | cursor | cursor-agent*) harness=cursor ;;
+      codex | codex-*) harness=codex ;;
+      copilot | copilot-*) harness=copilot ;;
+      agy | Antigravity* | antigravity*) harness=antigravity ;;
+      devin | devin-*) harness=devin ;;
+      sh | bash | zsh | dash | ksh | ash | fish | env | -sh | -bash | -zsh | -dash | -ksh | -fish)
+        _depth=$((_depth + 1))
+        continue
+        ;;
+    esac
+    return 0
+  done
+  return 0
+}
+
+# Sets $harness. The program that started the hook wins, then a name passed as $1, then
+# the environment: AI_AGENT first, then a variable the harness sets about itself. AI_AGENT
+# is mapped to one of our names and never sent as it is.
 #
-# Cursor is checked first because it sets CURSOR_VERSION for every hook, even when
-# started from another harness. The plugin root variables come last, because Codex and
-# Devin also set CLAUDE_PLUGIN_ROOT.
+# Cursor's variables are checked first because Cursor sets them for each hook it runs.
+# The plugin root variables come last, because Codex and Devin also set CLAUDE_PLUGIN_ROOT.
 detect_harness() {
+  harness_from_parent
+  [ -n "$harness" ] && return 0
   if is_safe "$harness_arg"; then
     harness="$harness_arg"
     return 0
   fi
-  if [ -n "${CURSOR_VERSION:-}" ]; then
+  if [ -n "${CURSOR_VERSION:-}${CURSOR_PLUGIN_ROOT:-}" ]; then
     harness=cursor
     return 0
   fi
