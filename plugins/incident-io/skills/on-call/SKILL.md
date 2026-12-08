@@ -156,6 +156,10 @@ Cover requests:
   requested window — you can only ask for cover of your own shift. When the user
   names who should cover ("can Alex take my shift?"), pass just that person in
   `candidate_user_ids` — naming a person doesn't turn the ask into an override.
+- With no `candidate_user_ids`, the request goes to everyone on the schedule's rota.
+  They are not the user's team: a rota can include people from other teams. In the
+  reply, name each person asked and call them people on the schedule, never
+  "teammates", so the user can see at once whether the right person was asked.
 - Write the request `message` in the first person, as the requester.
 - Candidates respond with `cover_request_respond`: accept (the override is created
   automatically), decline, or offer part of the window. The requester drives theirs
