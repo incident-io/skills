@@ -6,10 +6,22 @@ whole record into context.
 ## Read the incident from its record
 
 `incident_show` is the overview; ask for the `include`s the task needs (`updates` for every
-update, which names each change and who made it; `investigation`; `postmortem` once it's
-closed). A catch-up is one call with `include: ["investigation", "updates"]`. SKILL.md says how
+update, with its author and the status or severity change it carried; `investigation`;
+`postmortem` once it's closed). A catch-up is one call with `include: ["investigation", "updates"]`. SKILL.md says how
 to tell which incident "mine" is. After a catch-up, if they're in a repository, offer to look at
 the code.
+
+## The timeline and the activity log
+
+`incident_timeline_list` is the curated story, oldest first: what a postmortem or a "what
+happened when?" answer is built from. Each item's `source` says whether it was `promoted`
+from the activity log (its timestamp follows that activity) or `custom`, written by a person
+or an agent. `incident_activity_log_list` is every change, each with its `actor`: use it for
+"who changed what and when", and for a moment the timeline left out. An entry's title names
+the change, but for field, timestamp and summary edits often not the new value: read the
+current value from `incident_show`, and say when an earlier value isn't known. Page both to the end before saying something didn't
+happen. A chronology says which of the timeline, the activity log and the updates it was
+built from, and says so when the timeline is thin.
 
 ## What the investigation found
 

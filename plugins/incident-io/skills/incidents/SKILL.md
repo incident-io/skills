@@ -39,8 +39,9 @@ matching reference before acting, every time**.
   evidence it didn't have, a request to look somewhere else, or a question about whether
   to start one → read `references/responding.md` first. It says when a remark is a steer
   the investigation needs fed in and when it is just a question to answer.
-- **Write anything a human reads** — an update, the summary, customer or exec comms
-  ("post an update", "suggest an update", "draft comms") → read
+- **Write anything a human reads** — an update, the summary, customer or exec comms, timeline
+  items ("post an update", "suggest an update", "draft comms", "add the deploy to the
+  timeline") → read
   `references/writing.md` **before drafting a word**. It says where to find the
   organisation's format, what to lead with, what never to restate, and how to keep your
   analysis labelled as theory.
@@ -64,7 +65,10 @@ The organisation's configuration is the `config://organisation` resource from th
 tools (`resource_show` with that URI where the session can't read resources). `incident_pin`,
 `escalations_list`, `investigation_list`, `investigation_read` and `setup`
 come only with the incident.io desktop app: where one is missing they're on the plugin, so say
-what they'd need rather than calling it a limit of their organisation. Every connection has
+what they'd need rather than calling it a limit of their organisation. The timeline tools
+(`incident_timeline_list`, `incident_activity_log_list`, `incident_timeline_item_create`,
+`incident_timeline_item_update`) come only with the plugin for now: on the desktop app, say the
+timeline can't be read or changed from there yet. Every connection has
 `identity_show`, which says who the connection acts as and what it can do.
 
 A call can fail for a reason that isn't the incident: the desktop app isn't running, they're
