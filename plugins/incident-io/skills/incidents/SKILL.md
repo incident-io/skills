@@ -140,7 +140,9 @@ skip. When no task is left outstanding in the incident's current status, the inc
 to its next status on its own, or closes. The result's `note` says which and should be used
 in your reply. `assign` gives an outstanding task to one person and `unassign` clears it.
 Put the user ID in `assignee`. If the call is refused because the name is unclear, look it
-up with `user_list` and ask who is meant unless exactly one person fits.
+up with `user_list` and ask who is meant unless exactly one person fits. To schedule the
+debrief, book it with `debrief_schedule`: preview it, confirm the time, calendar and
+attendees with the person, then create it. Booking completes that task, so don't tick it.
 
 The lifecycle, as a map (the enforced rules live in lifecycle.md):
 
