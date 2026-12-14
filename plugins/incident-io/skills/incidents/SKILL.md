@@ -217,7 +217,9 @@ These apply to every job:
    correct you (writing.md says how). Ask first only when you can't tell which record
    they mean, or when the change would destroy work they haven't pointed at — removing
    the one record they named is theirs to ask for, not yours to double-check. Paging is
-   the one exception, and the `on-call` skill owns it: a page defaults to a draft.
+   an exception, and the `on-call` skill owns it: a page defaults to a draft. A resolve
+   or close asked for with a status page update is another: it waits for that update to
+   publish, as `references/lifecycle.md` says.
 
    Three states turn a write into something else, so ask before these, even when
    asked: resolving a triage incident declines it; a follow-up that matches an existing

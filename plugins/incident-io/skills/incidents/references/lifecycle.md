@@ -92,6 +92,21 @@ Write both as `references/writing.md` says, from what responders established and
 from your own theory. When the record holds too little to say how it ended, resolve
 without them rather than guess.
 
+### A status page update goes before the resolve
+
+When the user asks you to resolve or close the incident and also to update the status page,
+publish the update first, then resolve or close. Resolving or closing while a linked status
+page incident is still live sets off the platform's own handling: it resolves that status
+page incident with a message a workflow set up, where there is one, or posts a reminder in
+the incident's channel that it is still live. Either reaches people before your update.
+
+So in the turn they ask, save the draft and ask once with its preview, as
+`references/writing.md` says, and don't change the status yet. In the turn they approve it,
+publish, then resolve or close. If they decline the update, resolve or close without it. If
+publishing is refused, do what the refusal says, such as previewing again and asking again
+when the draft has changed. Change the status only once the update is published, or once
+the user says to go ahead without it.
+
 ## Reopening — the asymmetry
 
 - **Declined** can be reopened: back to triage (undeclined) or straight to an active
