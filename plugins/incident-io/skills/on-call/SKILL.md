@@ -63,9 +63,11 @@ The tools are on the incident.io connection, called by the names this skill uses
   edit didn't work and a pending change shows it, the edit saved: say when it starts.
   To say who covers after it, read `schedule_show` with a window from its
   `effective_from`, not the line-up.
-- `management.managed_by` says where a schedule's configuration lives. A `terraform` or
-  `external` schedule's rotations change only at that source (`management.source_url` when
-  known), so say so rather than rebuilding the change from overrides.
+- `management.managed_by` says where a schedule's configuration lives. Overrides work on any
+  native schedule, whatever it says. A `terraform` schedule's rotations change only in
+  Terraform (`management.source_url` when known), so say so rather than rebuilding the change
+  from overrides. An `external` schedule was written through the API: change it here as you
+  would a dashboard one.
 - "Am I on call?" / "when is someone next on?" is one `schedule_list` call with the
   `user` filter — `"me"` for the asker, a user ID or email for anyone else. Each result
   carries that user's in-progress and next shift; don't fetch whole schedules and
@@ -260,9 +262,9 @@ Schedules:
   order and how often; if they differ, say so rather than describing the request. A new
   schedule pages nobody until an escalation path points at it, and these tools can't change
   paths: tell the user to add it to one in the dashboard.
-- These tools refuse a schedule whose `management.managed_by` is `terraform` or
-  `external`: say where to make the change. A rotation's handover times or working
-  hours, and restoring an earlier version, have no tool here: give the dashboard steps.
+- These tools refuse a schedule managed by Terraform: say where to make the change. A
+  rotation's handover times or working hours, and restoring an earlier version, have no
+  tool here: give the dashboard steps.
   Never write schedule configuration through the generic API operations: a whole-config
   write drops pending changes and history.
 - `schedule_delete` archives a schedule. Confirm first, naming everyone on its rotations
