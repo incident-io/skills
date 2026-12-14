@@ -86,7 +86,9 @@ The tools are on the incident.io connection, called by the names this skill uses
   pending requests; filter by `user` or `schedule_id` to narrow.
 - "Who gets *paged*" is an escalation question, not a rota question —
   `escalation_path_show` resolves current on-call at every level, and each level's
-  `schedules` names the schedules it pages. A level whose only target is gone is skipped,
+  `schedules` names the schedules it pages. A target with `from_schedule` is there through
+  that schedule, not an extra person: its current on-call, or its next on-call or a member
+  when the level is set up that way. A level whose only target is gone is skipped,
   not waited out. A team's path comes from the team: `team_show` lists the paths it owns.
   Never pick a path because its name looks like the team's.
 - "What uses this schedule" is `dependent_resource_list` with
@@ -110,13 +112,19 @@ The tools are on the incident.io connection, called by the names this skill uses
   `incident_name` when it has one. Many pages have no incident; then the page and its alert
   are the answer, so don't go looking for one. `you` says whether each page targeted them and
   whether they acked it, so answer from the list rather than opening every page.
+- A page named by what it's about is found by title: `escalation_list` with `query` and
+  no `user` filter. A page sent to a path may not target the user, so their own list can
+  miss it. Don't say a page doesn't exist until a title search finds nothing.
 - On a page, a target with `not_paged_reason` was never paged, whatever else the record
   shows. A target without one isn't proof it arrived: check that person's seat the same
   way before saying the page reached them.
-- For who is on call for a named service, component or team, resolve it through the
-  catalog first: that walk ends at the right escalation path. A rota is often named for the
-  thing it covers, so when the catalog has no answer, look for a schedule named for X before
-  saying you cannot tell. A named schedule skips the catalog: use its ID directly.
+- For who is on call for X, first look for a schedule whose name is exactly X:
+  `schedule_list` with `query` set to X, following `after` until no page is left. The query
+  matches any name containing X, so only a result whose name equals X, ignoring case, counts: read that schedule and skip the
+  catalog. If more than one does, ask which. Otherwise X is a service, component or team: resolve it through the catalog,
+  which ends at the right escalation path. A rota is often named for the thing it covers, so
+  when the catalog has no answer, look for a schedule named for X before saying you cannot
+  tell.
 
 ## Paging
 
@@ -139,7 +147,12 @@ back, so:
 - **A question isn't a request.** "Can you page the backend team?" or "who's first-line on
   this?" asks what's possible: answer it, naming who you could page, but page no one.
 - **Resolve every ID first.** A user, priority or escalation path comes from the catalog or
-  the user list; when a lookup returns more than one candidate, ask which.
+  the user list; when a lookup returns more than one candidate, ask which. Before you page
+  or draft a path, read it with `escalation_path_show`, so the reply names who its first
+  level reaches now. To see who a page reaches, call `escalation_path_show` with that
+  page's `escalation_urgency_id`, then name the people on its `active` levels. A reassigned
+  page keeps the original page's urgency (read it from `escalation_show`). Without an
+  urgency, `active` is for the default one; say so.
 - A draft (`suggestion`) is not a page, and a path comes back as one only when something
   above held it. With `card_posted: false`, nobody sees it until you act: show it, say who
   it would reach and why it's held, and only once the user confirms send it with
@@ -148,6 +161,20 @@ back, so:
 - `escalation_respond` answers a page the user was sent: ack ("I've got this") stops it
   climbing the path, nack sends it on to the next level. A page sent straight to a person
   has no path and no next level, so a nack ends it there.
+- Cancel (`escalation_cancel`) calls a page off for everyone: nobody else is
+  paged. Use it when the page isn't needed (sent by mistake, or already sorted), never an ack
+  to silence a page nobody took. Cancel only the page the user means; when several are
+  open and it's unclear which, ask. A resolved or expired page can't be cancelled.
+- A page that reached the wrong people moves with `escalation_reassign`, to a path or to
+  people, resolved as for a new page. It pages them at once and works once per page.
+  Reassign only when the user explicitly asked to move the page and the target is
+  unambiguous: one person, or the one path that matches the team they named. Otherwise ask
+  first. The original is resolved unless the user wants it kept. Report the new page and
+  who it reaches.
+- How a page would reach the user is `notification_rule_list`: their methods at each
+  interruption level. It reads the user's own rules by default; someone else's need `notification_rules.view`. To check a method works, `notification_test_send` sends the user
+  a test through it. It only reaches the caller and isn't a page. Say which method you sent
+  and its status; when it returns `choose`, ask which number or address.
 - When you report a page's state, say what happens next. An unacked page on a path goes
   to the next level after that level's wait: name who that is and when. When the answer
   needs a lookup (who that next level is, whether they can be paged), do it rather than
@@ -198,6 +225,8 @@ Overrides:
 - To lengthen, shorten or move an override, use `schedule_override_update` with only the
   fields that change. It can't change who covers: for that, delete the override and create
   a new one. Like a create, it lists the overrides it replaces in `displaced_overrides`.
+- After an override, say who holds each shift you mention from the write's result or a
+  fresh `schedule_show`, not from what you meant to change.
 
 Cover requests:
 
@@ -267,10 +296,12 @@ Schedules:
   tool here: give the dashboard steps.
   Never write schedule configuration through the generic API operations: a whole-config
   write drops pending changes and history.
-- `schedule_delete` archives a schedule. Confirm first, naming everyone on its rotations
-  and what uses it: nobody is paged through it after.
-  It refuses while an escalation path or other configuration still uses it, and lists
-  each one; offer to point them elsewhere rather than retrying.
+- `schedule_delete` archives a schedule, and nobody is paged through it after. It refuses
+  while an escalation path or other configuration still uses it, and lists each one. When
+  something uses it, say what and offer to point it elsewhere: don't retry, and don't ask
+  for another go-ahead: one the user already gave still stands. When nothing uses it and the
+  user hasn't plainly said to go ahead, confirm first, naming everyone on its rotations.
+  Doubt about whether it's still used ("I think", "probably not") isn't a go-ahead.
 
 ## Answering
 
