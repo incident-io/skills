@@ -118,9 +118,14 @@ that the timeline doesn't show yet: a deploy, a config change, a customer report
 - When the user asked to review, or you inferred the items rather than being told them, list
   them for the user first and write only after they agree.
 - `incident_timeline_item_update` changes one custom item. Promoted items and items on a
-  stream (they have a `stream_incident_id`) are read-only: to correct one, add a custom
+  stream (they have a `stream_incident_id`) can't be edited: to correct one, add a custom
   item, or tell the user to edit it in the dashboard. Incident timestamps such as "Impact
   started" are set with `incident_update`, not here.
+- `incident_timeline_item_delete` removes one item. Delete straight away when the user named
+  the item; when you picked it, such as a duplicate you spotted, name it and wait for their
+  OK. A deleted custom item loses its title and description for good, so tell the user what
+  you removed. A deleted promoted item leaves its activity log entry. Stream items can't be
+  deleted here.
 
 ## Keep your analysis honest
 

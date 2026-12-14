@@ -67,7 +67,7 @@ tools (`resource_show` with that URI where the session can't read resources). `i
 come only with the incident.io desktop app: where one is missing they're on the plugin, so say
 what they'd need rather than calling it a limit of their organisation. The timeline tools
 (`incident_timeline_list`, `incident_activity_log_list`, `incident_timeline_item_create`,
-`incident_timeline_item_update`) come only with the plugin for now: on the desktop app, say the
+`incident_timeline_item_update`, `incident_timeline_item_delete`) come only with the plugin for now: on the desktop app, say the
 timeline can't be read or changed from there yet. Every connection has
 `identity_show`, which says who the connection acts as and what it can do.
 
