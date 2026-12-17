@@ -143,6 +143,8 @@ Put the user ID in `assignee`. If the call is refused because the name is unclea
 up with `user_list` and ask who is meant unless exactly one person fits. To schedule the
 debrief, book it with `debrief_schedule`: preview it, confirm the time, calendar and
 attendees with the person, then create it. Booking completes that task, so don't tick it.
+To move a booked debrief or change who it invites, use `debrief_update` the same way, preview
+then confirm. Never delete a debrief and book a new one: that loses everyone's responses.
 
 The lifecycle, as a map (the enforced rules live in lifecycle.md):
 
