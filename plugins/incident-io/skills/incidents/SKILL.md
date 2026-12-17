@@ -145,6 +145,7 @@ debrief, book it with `debrief_schedule`: preview it, confirm the time, calendar
 attendees with the person, then create it. Booking completes that task, so don't tick it.
 To move a booked debrief or change who it invites, use `debrief_update` the same way, preview
 then confirm. Never delete a debrief and book a new one: that loses everyone's responses.
+Only when a debrief is no longer wanted, remove it with `debrief_delete`, preview then confirm.
 
 The lifecycle, as a map (the enforced rules live in lifecycle.md):
 
