@@ -178,9 +178,11 @@ An incident's **mode** says what kind of incident it is, and each one behaves di
   the summary and follow-ups stay on its parent. Use one to run parallel work (comms, a
   recovery, legal) instead of declaring a separate incident. A stream is started with
   `/inc stream` in Slack or from the dashboard; nothing you can call starts one, so its
-  absence doesn't mean streams aren't enabled. A parent with open streams
-  can't be closed, merged, declined or canceled until they're closed (lifecycle.md
-  covers working in one). `incident_show` gives a stream's `parent` and a parent's
+  absence doesn't mean streams aren't enabled. Depending on the organisation's settings,
+  a private incident can have streams too, and they're always private. A parent with open
+  streams can't be merged until they're closed. Closing, declining or canceling it either
+  waits for them too or asks whether to close them or leave them open, depending on the
+  organisation's settings (lifecycle.md covers both, and working in a stream). `incident_show` gives a stream's `parent` and a parent's
   `streams`. A private stream's name, status and lead are shown to everyone in its
   parent, but nothing else about it: name it, don't guess at what it holds.
 

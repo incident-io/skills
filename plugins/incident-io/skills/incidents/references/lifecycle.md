@@ -128,10 +128,16 @@ changed. A public stream's updates are also posted in the parent's channel; a pr
 stream's aren't.
 
 Close a stream with a final update saying how its work ended, because the closure is
-announced in the parent's channel. A parent can't close, merge, decline or cancel while
-any stream is open, and the refusal names them. Name them and ask whether to close
-them, each with its own closing update, then the parent. Close none unasked, and don't
-retry the parent's close while they're open.
+announced in the parent's channel. A parent can't be merged while any stream is open,
+and the refusal names them. Closing, declining or canceling a parent with open streams
+depends on the organisation's settings. Either the refusal names the streams to close
+first, or it asks for a choice between closing them too and leaving them open, which
+only the dashboard or Slack can make. That refusal names no streams, so call
+`incident_show` before you answer. Either way, name the open streams and offer to close
+each with its own closing update and then the parent: you can do that yourself even when
+the refusal points to the dashboard or Slack. Where it does, also say that ending the
+parent there lets the user leave the streams open. Close none unasked, and don't retry
+the parent's close while they're open.
 
 ## One call per change, and never repeat a success
 
