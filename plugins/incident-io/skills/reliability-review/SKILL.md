@@ -2,9 +2,8 @@
 name: reliability-review
 description: >
   Work with the reliability review incident.io posted on a pull request: the ways it
-  found the change could fail in production, the rollout signals to watch and their live
-  queries, the logging and metrics it says are missing, and the past incidents that
-  changes to the same code caused. Use when it is run with a pull request's URL, or when
+  found the change could fail in production, the telemetry it queried, and the past
+  incidents that changes to the same code caused. Use when it is run with a pull request's URL, or when
   someone asks about a reliability review, wants to fix what it found, or wants to watch
   the change roll out.
 ---
@@ -34,11 +33,6 @@ Pull the review with `reliability_review_show`, passing the pull request's URL a
   breaks step by step, the code paths and the suggested fix, and `checked.md`, on what it
   checked and ruled out.
 - **What was ruled out.** `latest_result.checked`, and `checked.md` in more detail.
-- **Rollout signals.** `latest_result.signals`: what would show the change working in
-  production as it rolls out, each with its datasource, its query and the `query_id` it
-  ran as.
-- **Missing observability.** `latest_result.missing`: the log or metric to add when
-  nothing in production would show the change working.
 - **The reviewer's telemetry.** Artifacts of type `telemetry_query`: every telemetry and
   connector query it ran, with the datasource, the expression, why it ran it and the time
   range.
@@ -59,17 +53,14 @@ What happens next is the developer's choice. Things the review makes possible:
   it repeats, and what production is doing right now in hand.
 - **Check whether an issue still applies** on the current branch, since it may have been
   fixed after the review ran.
-- **See production now.** Any signal or telemetry artifact runs again against live data:
-  pass its `query_id` (a `telemetry_query` artifact's `telemetry_query_id`) as
-  `from_query_id` to the telemetry query tools. The `telemetry` skill covers writing new
+- **See production now.** Any telemetry artifact runs again against live data: pass its
+  `telemetry_query_id` as `from_query_id` to the telemetry query tools. The `telemetry` skill covers writing new
   queries and drilling into results.
 - **Read a past incident in full** with `incident_show`: what broke, how it was found, how
   long it lasted and how it was fixed. The `incidents` skill covers the rest of an
   incident.
-- **Add the missing logging or metrics**, beside what the code questions found already
-  covers the changed code.
-- **Watch the rollout.** Run the signals before merging for a baseline, then again as the
-  change deploys, and compare.
+- **Watch the rollout.** Run the reviewer's telemetry queries before merging for a
+  baseline, then again as the change deploys, and compare.
 - **Re-check what was ruled out**, against the code as it stands now.
 - **Follow the review across commits** through `runs`, and see what people said about each
   issue in its replies and reactions.
