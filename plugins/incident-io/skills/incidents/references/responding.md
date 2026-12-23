@@ -20,7 +20,7 @@ only when an alert was routed to the wrong incident.
 ## Is it them, not us?
 
 Before attributing a failure to the organisation's own systems, check whether a third party
-it depends on is already broken: `external_service_status` reads the vendor status pages
+it depends on is already broken: `external_service_show` reads the vendor status pages
 incident.io monitors. It is the cheapest hypothesis to rule in or out, and timing is weak
 evidence against it: vendors routinely publish an incident well after the organisation
 starts seeing errors, so a later vendor timeline does not clear them.
